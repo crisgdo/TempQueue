@@ -5,17 +5,20 @@ Extensão para Google Chrome (**Manifest V3**, Vanilla JS puro, sem etapa de bui
 ## Recursos por Versão
 
 ### v1 — Captura, Restauração e Auto-Delete
+
 - **Captura em dois pontos:** botão **Salvar Fila Temp** injetado no cabeçalho da Queue (tanto em `/watch` quanto no `ytd-miniplayer`) e botão **Salvar Fila Atual** no popup.
 - **Restauração sem poluir playlists:** usa o endpoint temporário `youtube.com/watch_videos?video_ids=...` (até 50 vídeos não assistidos por fila).
 - **Rastreamento automático:** monitora o player HTML5 ignorando anúncios (`.ad-showing` / `.ad-interrupting`), marca o vídeo como assistido ao atingir 85% ou `ended` e remove o save automaticamente quando todos os vídeos forem concluídos, exibindo um toast de confirmação.
 - **Gerenciamento no popup:** edição inline do nome da fila, barra de progresso, lista expansível com thumbnail, marcação manual e remoção individual.
 
 ### v2 — Minuto Exato, Merge de Sessão e Atalho
+
 - **Salvamento de timestamp (`resumeTime` + `pendingSeek`):** grava o segundo atual de reprodução e retoma automaticamente no ponto exato após o redirecionamento do YouTube (aguardando eventuais anúncios terminarem).
 - **Atualizar Save existente:** botão **Atualizar Save** no cabeçalho da Queue e **Atualizar com Fila Atual** no popup, mesclando novos vídeos da fila com a sessão ativa sem perder os vídeos já marcados como assistidos.
 - **Atalho de teclado (`Alt+Shift+Q`):** cria um novo save ou atualiza a sessão ativa mesmo com foco dentro do player, com badge de aviso caso a aba precise ser recarregada.
 
 ### v3 — Sincronização Híbrida (`sync` + `local`)
+
 - **Extension ID fixo:** campo `"key"` no `manifest.json` garante o mesmo ID em qualquer computador.
 - **Armazenamento híbrido (`storage.js`):**
   - `chrome.storage.sync`: armazena cada fila em sua própria chave (`save_<id>`) com serialização compacta para caber no limite de 8 KB por item (mesmo com 50 vídeos) e cota total de 100 KB.
@@ -27,13 +30,15 @@ Extensão para Google Chrome (**Manifest V3**, Vanilla JS puro, sem etapa de bui
 ## Instalação (Desktop e Notebook)
 
 ### Pré-requisitos
+
 - Google Chrome logado na **mesma conta Google** nos dois computadores.
 - Sincronização de **Extensões** ativada em `chrome://settings/syncSetup/advanced`.
 
 ### Passo a passo
+
 1. Clone o repositório no computador:
    ```bash
-   git clone [https://github.com/SEU_USUARIO/yt-temp-queue.git](https://github.com/SEU_USUARIO/yt-temp-queue.git)
+   git clone https://github.com/crisgdo/TempQueue.git
    ```
 2. No Chrome, acesse `chrome://extensions/`.
 3. Ative o **Modo do desenvolvedor** (canto superior direito).
