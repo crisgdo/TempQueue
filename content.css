@@ -6,7 +6,28 @@
 }
 
 .tempqueue-btn-group--watch {
-  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 4px 0 0;
+  padding: 0 10px 12px 0;
+}
+
+ytd-watch-flexy ytd-playlist-panel-renderer[collapsed] .tempqueue-btn-group--watch {
+  display: none;
+}
+
+ytd-watch-flexy ytd-playlist-panel-renderer:not([collapsed]) #header-top-row {
+  align-items: flex-start;
+}
+
+ytd-watch-flexy ytd-playlist-panel-renderer:not([collapsed]) #header-top-row #trailing-button,
+ytd-watch-flexy ytd-playlist-panel-renderer:not([collapsed]) #header-top-row #expand-button {
+  align-self: flex-start;
+  margin-top: -6px;
 }
 
 .tempqueue-btn-group--miniplayer {
@@ -52,6 +73,7 @@
 }
 
 .tempqueue-save-btn--watch {
+  flex: 0 0 auto;
   height: 28px;
   padding: 0 11px;
 }

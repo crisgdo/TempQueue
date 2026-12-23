@@ -308,15 +308,16 @@
         continue;
       }
 
+      const isWatchPanel = Boolean(panel.closest('ytd-watch-flexy'));
+      const playlistActions = panel.querySelector('#playlist-actions');
+      const useWatchLayout = isWatchPanel || Boolean(playlistActions);
+      const variantClass = useWatchLayout ? 'tempqueue-save-btn--watch' : '';
+
       let group = panel.querySelector(`[${GROUP_ATTR}="true"]`);
       if (!group) {
-        const playlistActions = panel.querySelector('#playlist-actions');
-        const usePlaylistActions = playlistActions && isElementVisible(playlistActions);
-        const variantClass = usePlaylistActions ? 'tempqueue-save-btn--watch' : '';
-
         group = document.createElement('div');
         group.setAttribute(GROUP_ATTR, 'true');
-        group.className = usePlaylistActions
+        group.className = useWatchLayout
           ? 'tempqueue-btn-group tempqueue-btn-group--watch'
           : 'tempqueue-btn-group';
 
@@ -329,27 +330,35 @@
         );
         group.appendChild(saveBtn);
 
-        if (usePlaylistActions) {
-          const endActions = playlistActions.querySelector('#end-actions');
-          if (endActions) {
-            playlistActions.insertBefore(group, endActions);
-          } else {
-            playlistActions.appendChild(group);
-          }
+        if (playlistActions && playlistActions.parentElement) {
+          playlistActions.insertAdjacentElement('afterend', group);
         } else {
           const fallbackHeader =
-            panel.querySelector('#header-top-row') ||
+            panel.querySelector('#header-contents') ||
             panel.querySelector('.header.style-scope.ytd-playlist-panel-renderer') ||
+            panel.querySelector('.header') ||
+            panel.querySelector('#header-top-row') ||
             panel.querySelector('#header');
           if (!fallbackHeader) continue;
           fallbackHeader.appendChild(group);
         }
+      } else if (
+        playlistActions &&
+        playlistActions.parentElement &&
+        playlistActions.nextElementSibling !== group
+      ) {
+        group.classList.add('tempqueue-btn-group--watch');
+        const saveBtn = group.querySelector(`[${SAVE_BTN_ATTR}="true"]`);
+        if (saveBtn) saveBtn.classList.add('tempqueue-save-btn--watch');
+        const updateBtn = group.querySelector(`[${UPDATE_BTN_ATTR}="true"]`);
+        if (updateBtn) updateBtn.classList.add('tempqueue-save-btn--watch');
+        playlistActions.insertAdjacentElement('afterend', group);
       }
 
-      const variantClass = group.classList.contains('tempqueue-btn-group--watch')
+      const activeVariantClass = group.classList.contains('tempqueue-btn-group--watch')
         ? 'tempqueue-save-btn--watch'
         : '';
-      syncUpdateButtonInGroup(group, panel, variantClass);
+      syncUpdateButtonInGroup(group, panel, activeVariantClass);
     }
   }
 
