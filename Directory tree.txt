@@ -1,0 +1,10 @@
+yt-temp-queue/
+├── manifest.json          # Manifest V3 (permissões: storage, tabs, host youtube.com)
+├── background.js          # Service Worker: gerencia saves, sessão ativa e restauração
+├── content.js             # Lê a Queue no DOM, injeta o botão na fila e monitora progresso do vídeo
+├── content.css            # Estilo discreto do botão injetado e notificações toast no YouTube
+├── popup/
+│   ├── popup.html         # Interface do popup da extensão
+│   ├── popup.css          # Visual Dark Mode estilo YouTube
+│   └── popup.js           # Lista saves, indicador de assistido, restaurar/deletar
+└── icons/                 # Ícones 16x16, 48x48 e 128x128 (o agente pode gerar em SVG/PNG)

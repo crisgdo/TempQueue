@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TempQueue for YouTube</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <h1 class="brand-title">TempQueue</h1>
+        <p class="brand-subtitle">Filas temporárias do YouTube</p>
+      </div>
+    </div>
+    <button id="save-current-btn" class="btn btn-primary" type="button">
+      Salvar Fila Atual
+    </button>
+  </header>
+
+  <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+  <main class="content">
+    <section id="saves-list" class="saves-list" aria-label="Filas salvas"></section>
+    <div id="empty-state" class="empty-state hidden">
+      <p class="empty-title">Nenhuma fila salva ainda</p>
+      <p class="empty-desc">
+        Adicione vídeos à Queue no YouTube e clique em <strong>Salvar Fila Atual</strong> ou no botão injetado no cabeçalho da fila.
+      </p>
+    </div>
+  </main>
+
+  <footer id="sync-footer" class="sync-footer">Sincronizado • -- KB / 100 KB</footer>
+
+  <script src="../storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

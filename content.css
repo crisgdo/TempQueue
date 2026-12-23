@@ -1,0 +1,89 @@
+.tempqueue-btn-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tempqueue-btn-group--watch {
+  margin-right: auto;
+}
+
+.tempqueue-btn-group--miniplayer {
+  margin-top: 4px;
+}
+
+.tempqueue-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  background-color: #272727;
+  color: #f1f1f1;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.tempqueue-save-btn:hover:not(:disabled) {
+  background-color: #3f3f3f;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.tempqueue-save-btn:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.tempqueue-update-btn {
+  border-color: rgba(255, 78, 69, 0.55);
+  background-color: rgba(255, 0, 0, 0.14);
+}
+
+.tempqueue-update-btn:hover:not(:disabled) {
+  background-color: rgba(255, 0, 0, 0.26);
+  border-color: rgba(255, 78, 69, 0.85);
+}
+
+.tempqueue-save-btn--watch {
+  height: 28px;
+  padding: 0 11px;
+}
+
+.tempqueue-save-btn--miniplayer {
+  padding: 2px 9px;
+  font-size: 11px;
+}
+
+.tempqueue-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999999;
+  max-width: 340px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid #3f3f3f;
+  border-left: 3px solid #ff0000;
+  background-color: #212121;
+  color: #f1f1f1;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.tempqueue-toast--visible {
+  opacity: 1;
+  transform: translateY(0);
+}

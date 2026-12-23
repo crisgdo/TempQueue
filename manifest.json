@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "TempQueue for YouTube",
+  "version": "3.0.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoV+bMGyGEaHf1Z3c3JWLwfr+j418hCY/Tp28PtNFWSEGENMMhg3OajEEDWlT17Enf6/boJjefTjtcU8q60FuIoOlINrpk56cB4ncMNPaYDMzxMycfA2IufaZtpTYdx6yE7mrUObuu5zSyuqJhiHEsLVABvieY6gh3NtzquIQd0ssKfco8f25tBhDdmug2MNJrUB8kO6ZM6QM9r86u6Lzw8FqYIquGy9pND6Z13dttczrab2fiEo/6tcT75YJgCSwV8jrGAqAO0G1riLT05wD3z+4VjBJayleqBAGUv3flkkM9hoaWBr2sFSL2C1Bke+t8DknEoH6WVJ+oifGGih0BwIDAQAB",
+  "description": "Salve temporariamente sua fila (Queue) atual do YouTube, restaure quando quiser e acompanhe o progresso automaticamente.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "TempQueue for YouTube",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "commands": {
+    "save-or-update-queue": {
+      "suggested_key": {
+        "default": "Alt+Shift+Q"
+      },
+      "description": "Salvar ou atualizar a fila atual do YouTube"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "storage.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
